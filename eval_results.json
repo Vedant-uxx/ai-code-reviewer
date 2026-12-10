@@ -1,0 +1,182 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "min_confidence": 0.6,
+  "rows": [
+    {
+      "case": "sqli",
+      "expected": [
+        2
+      ],
+      "found": [
+        2
+      ],
+      "status": "CAUGHT"
+    },
+    {
+      "case": "hardcoded_key",
+      "expected": [
+        1
+      ],
+      "found": [
+        1
+      ],
+      "status": "CAUGHT"
+    },
+    {
+      "case": "eval_input",
+      "expected": [
+        2
+      ],
+      "found": [
+        2
+      ],
+      "status": "CAUGHT"
+    },
+    {
+      "case": "none_deref",
+      "expected": [
+        2
+      ],
+      "found": [
+        2
+      ],
+      "status": "CAUGHT"
+    },
+    {
+      "case": "pickle_load",
+      "expected": [
+        4
+      ],
+      "found": [
+        4
+      ],
+      "status": "CAUGHT"
+    },
+    {
+      "case": "shell_inject",
+      "expected": [
+        4
+      ],
+      "found": [
+        4
+      ],
+      "status": "CAUGHT"
+    },
+    {
+      "case": "weak_hash",
+      "expected": [
+        4
+      ],
+      "found": [
+        4
+      ],
+      "status": "CAUGHT"
+    },
+    {
+      "case": "path_traversal",
+      "expected": [
+        2
+      ],
+      "found": [
+        2,
+        2
+      ],
+      "status": "CAUGHT"
+    },
+    {
+      "case": "div_by_zero",
+      "expected": [
+        2
+      ],
+      "found": [
+        2
+      ],
+      "status": "CAUGHT"
+    },
+    {
+      "case": "mutable_default",
+      "expected": [
+        1
+      ],
+      "found": [
+        1
+      ],
+      "status": "CAUGHT"
+    },
+    {
+      "case": "debug_server",
+      "expected": [
+        3
+      ],
+      "found": [
+        3
+      ],
+      "status": "CAUGHT"
+    },
+    {
+      "case": "jwt_no_verify",
+      "expected": [
+        4
+      ],
+      "found": [
+        4
+      ],
+      "status": "CAUGHT"
+    },
+    {
+      "case": "clean_add",
+      "expected": [],
+      "found": [],
+      "status": "ok"
+    },
+    {
+      "case": "clean_greet",
+      "expected": [],
+      "found": [],
+      "status": "ok"
+    },
+    {
+      "case": "clean_query",
+      "expected": [],
+      "found": [],
+      "status": "ok"
+    },
+    {
+      "case": "clean_env",
+      "expected": [],
+      "found": [
+        3
+      ],
+      "status": "FALSE ALARM"
+    },
+    {
+      "case": "clean_file",
+      "expected": [],
+      "found": [],
+      "status": "ok"
+    },
+    {
+      "case": "clean_sort",
+      "expected": [],
+      "found": [
+        2,
+        2
+      ],
+      "status": "FALSE ALARM"
+    },
+    {
+      "case": "clean_subprocess",
+      "expected": [],
+      "found": [
+        4
+      ],
+      "status": "FALSE ALARM"
+    },
+    {
+      "case": "clean_dataclass",
+      "expected": [],
+      "found": [],
+      "status": "ok"
+    }
+  ]
+}
