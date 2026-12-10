@@ -8,11 +8,14 @@ from dotenv import load_dotenv
 load_dotenv()
 
 APP_ID = os.environ["APP_ID"]
-PRIVATE_KEY_PATH = os.environ["PRIVATE_KEY_PATH"]
 
 
 def load_private_key() -> str:
-    with open(PRIVATE_KEY_PATH, "r") as f:
+    # On Render: the key text is in PRIVATE_KEY. Locally: read the file at PRIVATE_KEY_PATH.
+    key = os.environ.get("PRIVATE_KEY")
+    if key:
+        return key.replace("\\n", "\n")
+    with open(os.environ["PRIVATE_KEY_PATH"], "r") as f:
         return f.read()
 
 
@@ -29,7 +32,7 @@ async def get_installation_token(installation_id: int) -> str:
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
     }
-    async with httpx.AsyncClient() as client:
+    async with httpx.AsyncClient(timeout=30) as client:
         response = await client.post(url, headers=headers)
         response.raise_for_status()
         return response.json()["token"]
